@@ -1,0 +1,44 @@
+# nvim
+
+LazyVim 配置。插件不存仓库里，靠 `lazy-lock.json` 锁版本重下。
+
+## 恢复
+
+```bash
+bash <(curl -fsSL https://raw.githubusercontent.com/DSGHBC/nvim-config/main/install.sh)
+```
+
+Windows:
+
+```powershell
+irm https://raw.githubusercontent.com/DSGHBC/nvim-config/main/install.ps1 | iex
+```
+
+脚本会备份已有的 `~/.config/nvim`（Windows 是 `%LOCALAPPDATA%\nvim`），clone，再 `Lazy! restore`。
+
+手动两步也行：
+
+```bash
+git clone https://github.com/DSGHBC/nvim-config.git ~/.config/nvim
+nvim --headless "+Lazy! restore" +qa
+```
+
+## 依赖
+
+必须：nvim >= 0.11、git。
+可选：rg、fd、lazygit、C 编译器（编 treesitter parser 用）。
+
+网络不好先设代理，git 和 lazy.nvim 都读环境变量：
+
+```bash
+export https_proxy=http://127.0.0.1:7890
+```
+
+## 说明
+
+- 不用 LSP：`lua/plugins/disable.lua` 关掉了 lspconfig、mason、blink、lint。
+- 本机私有配置写 `lua/config/local.lua`，已 ignore，新机器上没有这个文件也不报错。
+
+## 维护
+
+`:Lazy update` 之后提交 `lazy-lock.json`；想退回仓库里的版本用 `:Lazy restore`。

@@ -1,0 +1,20 @@
+tt.*
+.tests
+doc/tags
+debug
+.repro
+foo.*
+*.log
+data
+
+# 日志 / 插件缓存痕迹
+nvim.log
+
+# 本机私有覆盖（不进仓库）
+lua/config/local.lua
+
+# 编辑器 / AI 插件留下的临时文件
+.reasonix/
+*.swp
+*.swo
+.DS_Store
