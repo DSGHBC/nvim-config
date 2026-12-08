@@ -39,6 +39,10 @@ export https_proxy=http://127.0.0.1:7890
 - 不用 LSP：`lua/plugins/disable.lua` 关掉了 lspconfig、mason、blink、lint。
 - 本机私有配置写 `lua/config/local.lua`，已 ignore，新机器上没有这个文件也不报错。
 
+## 自定义文档
+
+新增定制的需求、快捷键和踩过的坑记录在 [docs/README.md](docs/README.md)。
+
 ## 维护
 
 `:Lazy update` 之后提交 `lazy-lock.json`；想退回仓库里的版本用 `:Lazy restore`。
