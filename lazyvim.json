@@ -1,7 +1,9 @@
 {
   "extras": [
     "lazyvim.plugins.extras.editor.fzf",
-    "lazyvim.plugins.extras.editor.neo-tree"
+    "lazyvim.plugins.extras.editor.neo-tree",
+    "lazyvim.plugins.extras.coding.blink",
+    "lazyvim.plugins.extras.lang.clangd"
   ],
   "install_version": 8,
   "news": {

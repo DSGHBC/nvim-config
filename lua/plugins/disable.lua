@@ -1,13 +1,7 @@
--- 禁用不需要的插件：LSP / 补全 / 语法检查
+-- 禁用不需要的插件：语法检查 / 诊断列表 / Neovim 配置开发辅助
+-- 说明：LSP（nvim-lspconfig + mason）和补全（blink.cmp）已启用，仅用于 C/C++。
 return {
-  { "neovim/nvim-lspconfig", enabled = false },
-  -- { "williamboman/mason.nvim", enabled = false },
-  -- { "williamboman/mason-lspconfig.nvim", enabled = false },
-  { "mason-org/mason.nvim", enabled = false },
-  { "mason-org/mason-lspconfig.nvim", enabled = false },
   { "mfussenegger/nvim-lint", enabled = false },
   { "folke/trouble.nvim", enabled = false },
-  { "saghen/blink.cmp", enabled = false },
   { "folke/lazydev.nvim", enabled = false },
-  { "rafamadriz/friendly-snippets", enabled = false },
 }
