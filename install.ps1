@@ -1,11 +1,13 @@
 # 一条命令恢复 nvim 工作状态（Windows / PowerShell）
 # 用法（PowerShell）:
 #   irm https://raw.githubusercontent.com/DSGHBC/nvim-config/main/install.ps1 | iex
-# 可覆盖的环境变量: NVIM_CONFIG_REPO / NVIM_BIN
+# 可覆盖的环境变量: NVIM_CONFIG_REPO / NVIM_BIN / TREE_SITTER_VERSION
 $ErrorActionPreference = 'Stop'
 
 $RepoUrl = if ($env:NVIM_CONFIG_REPO) { $env:NVIM_CONFIG_REPO } else { 'https://github.com/DSGHBC/nvim-config.git' }
 $NvimBin = if ($env:NVIM_BIN) { $env:NVIM_BIN } else { 'nvim' }
+$TsVersion = if ($env:TREE_SITTER_VERSION) { $env:TREE_SITTER_VERSION } else { '0.27.3' }
+$TsMinVersion = '0.26.1'
 $ConfigRoot = if ($env:XDG_CONFIG_HOME) { $env:XDG_CONFIG_HOME } else { $env:LOCALAPPDATA }
 $Target = Join-Path $ConfigRoot 'nvim'
 
@@ -22,6 +24,61 @@ $ver = ($verLine -split '\s+')[1].TrimStart('v')
 $verCore = ($ver -split '-')[0]
 if ([version]$verCore -lt [version]'0.11.0') {
   Die "Neovim 版本过低：$verLine（LazyVim v8 需要 >= 0.11）"
+}
+
+# ---------- 1.1 tree-sitter CLI（nvim-treesitter main 需要 >= 0.26.1） ----------
+$tsOk = $false
+if (Get-Command tree-sitter -ErrorAction SilentlyContinue) {
+  $tsOut = & tree-sitter --version 2>$null
+  $tsVer = if ("$tsOut" -match '(\d+\.\d+\.\d+)') { $Matches[1] } else { '' }
+  try {
+    if ($tsVer -and ([version]$tsVer -ge [version]$TsMinVersion)) { $tsOk = $true }
+  } catch { }
+  if (-not $tsOk) {
+    Warn "tree-sitter CLI 版本过低：$(if ($tsVer) { $tsVer } else { '未知' })（需要 >= $TsMinVersion），自动更新"
+  }
+}
+if (-not $tsOk) {
+  if ($env:PROCESSOR_ARCHITECTURE -eq 'ARM64' -or $env:PROCESSOR_ARCHITEW6432 -eq 'ARM64') {
+    $tsArch = 'arm64'
+  } elseif ([Environment]::Is64BitOperatingSystem) {
+    $tsArch = 'x64'
+  } else {
+    $tsArch = 'x86'
+  }
+  $tsUrl = "https://github.com/tree-sitter/tree-sitter/releases/download/v$TsVersion/tree-sitter-cli-windows-$tsArch.zip"
+  $tsDir = Join-Path $env:LOCALAPPDATA 'Programs\tree-sitter'
+  $tsTmp = Join-Path $env:TEMP ("tree-sitter-" + [guid]::NewGuid().ToString('N'))
+  Info "安装 tree-sitter CLI v$TsVersion -> $(Join-Path $tsDir 'tree-sitter.exe')"
+  try {
+    New-Item -ItemType Directory -Force -Path $tsTmp | Out-Null
+    $tsZip = Join-Path $tsTmp 'tree-sitter.zip'
+    $oldProgress = $ProgressPreference
+    $ProgressPreference = 'SilentlyContinue'
+    try {
+      Invoke-WebRequest -Uri $tsUrl -OutFile $tsZip -UseBasicParsing
+    } finally {
+      $ProgressPreference = $oldProgress
+    }
+    Expand-Archive -LiteralPath $tsZip -DestinationPath $tsTmp -Force
+    $tsExe = Get-ChildItem -LiteralPath $tsTmp -Filter 'tree-sitter.exe' -Recurse | Select-Object -First 1
+    if (-not $tsExe) { throw '压缩包里找不到 tree-sitter.exe' }
+    New-Item -ItemType Directory -Force -Path $tsDir | Out-Null
+    Copy-Item -LiteralPath $tsExe.FullName -Destination (Join-Path $tsDir 'tree-sitter.exe') -Force
+  } catch {
+    Die "安装 tree-sitter CLI 失败：$($_.Exception.Message)（下载地址：$tsUrl）"
+  } finally {
+    Remove-Item -LiteralPath $tsTmp -Recurse -Force -ErrorAction SilentlyContinue
+  }
+  $userPath = [Environment]::GetEnvironmentVariable('Path', 'User')
+  $userParts = @($userPath -split ';' | Where-Object { $_ })
+  if ($userParts -notcontains $tsDir) {
+    $newUserPath = (@($tsDir) + $userParts) -join ';'
+    [Environment]::SetEnvironmentVariable('Path', $newUserPath, 'User')
+    Info "已将 $tsDir 加入用户 PATH（新开的终端生效）"
+  }
+  if (@($env:Path -split ';') -notcontains $tsDir) { $env:Path = "$tsDir;$env:Path" }
+  Info "tree-sitter CLI 就绪：$(& (Join-Path $tsDir 'tree-sitter.exe') --version)"
 }
 
 foreach ($tool in @('rg', 'fd', 'lazygit')) {

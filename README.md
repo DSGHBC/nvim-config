@@ -26,7 +26,7 @@ nvim --headless "+Lazy! restore" +qa
 ## 依赖
 
 必须：nvim >= 0.11、git、curl、C 编译器（编 treesitter parser 用）。
-脚本会自动安装 tree-sitter CLI（>= 0.26.1，Linux/macOS）到 `~/.local/bin/tree-sitter`，可设 `TREE_SITTER_VERSION` 覆盖版本。
+脚本会自动安装 tree-sitter CLI（>= 0.26.1）：Linux/macOS 装到 `~/.local/bin/tree-sitter`，Windows 装到 `%LOCALAPPDATA%\Programs\tree-sitter` 并加入用户 PATH；可设 `TREE_SITTER_VERSION` 覆盖版本。
 可选：rg、fd、lazygit。
 
 网络不好先设代理，git 和 lazy.nvim 都读环境变量：
