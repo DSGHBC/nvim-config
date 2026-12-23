@@ -1,5 +1,5 @@
--- universal-ctags 选项（由 install.sh / install.ps1 部署到 ~/.ctags.d/cxx.ctags）
--- 见 docs/cpp-navigation.md
+# universal-ctags 选项（由 install.sh / install.ps1 部署到 ~/.ctags.d/cxx.ctags）
+# 见 docs/cpp-navigation.md
 --c++-kinds=+p
 --c-kinds=+p
 --fields=+iaS
