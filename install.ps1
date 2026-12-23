@@ -8,6 +8,7 @@ $RepoUrl = if ($env:NVIM_CONFIG_REPO) { $env:NVIM_CONFIG_REPO } else { 'https://
 $NvimBin = if ($env:NVIM_BIN) { $env:NVIM_BIN } else { 'nvim' }
 $TsVersion = if ($env:TREE_SITTER_VERSION) { $env:TREE_SITTER_VERSION } else { '0.27.3' }
 $TsMinVersion = '0.26.1'
+$CtagsVersion = if ($env:CTAGS_VERSION) { $env:CTAGS_VERSION } else { '6.1.0' }
 $ConfigRoot = if ($env:XDG_CONFIG_HOME) { $env:XDG_CONFIG_HOME } else { $env:LOCALAPPDATA }
 $Target = Join-Path $ConfigRoot 'nvim'
 
@@ -81,6 +82,91 @@ if (-not $tsOk) {
   Info "tree-sitter CLI 就绪：$(& (Join-Path $tsDir 'tree-sitter.exe') --version)"
 }
 
+# ---------- 1.2 universal-ctags（gutentags / tags 跳转依赖） ----------
+function Test-UniversalCtags([string]$exe) {
+  try {
+    $out = (& $exe --version 2>$null | Select-Object -First 1)
+    return ("$out" -match 'Universal Ctags')
+  } catch { return $false }
+}
+function Resolve-CtagsPath([string]$p) {
+  if (-not $p) { return $null }
+  $p = $p.Trim().Trim('"')
+  if (-not $p) { return $null }
+  if (Test-Path -LiteralPath $p -PathType Container) {
+    foreach ($name in @('ctags.exe', 'ctags')) {
+      $candidate = Join-Path $p $name
+      if (Test-Path -LiteralPath $candidate -PathType Leaf) { $p = $candidate; break }
+    }
+  }
+  if ((Test-Path -LiteralPath $p -PathType Leaf) -and (Test-UniversalCtags $p)) {
+    return (Resolve-Path -LiteralPath $p).Path
+  }
+  return $null
+}
+
+$ctagsExe = $null
+if ($env:CTAGS_BIN) {
+  $ctagsExe = Resolve-CtagsPath $env:CTAGS_BIN
+  if (-not $ctagsExe) { Die "CTAGS_BIN=$($env:CTAGS_BIN) 不是可用的 Universal Ctags 可执行文件" }
+} else {
+  $cmd = Get-Command ctags -ErrorAction SilentlyContinue
+  if ($cmd) { $ctagsExe = Resolve-CtagsPath $cmd.Source }
+}
+if (-not $ctagsExe -and [Environment]::UserInteractive -and $Host.Name -eq 'ConsoleHost') {
+  Info 'PATH 中未找到 Universal Ctags'
+  try {
+    $answer = Read-Host '如果本机已安装，请输入 ctags.exe 完整路径（留空则自动下载安装）'
+    if ($answer) {
+      $ctagsExe = Resolve-CtagsPath $answer
+      if (-not $ctagsExe) { Warn "路径无效或不是 Universal Ctags：$answer，改为自动下载安装" }
+    }
+  } catch { }
+}
+if (-not $ctagsExe) {
+  $ctagsDir = Join-Path $env:LOCALAPPDATA 'Programs\ctags'
+  $ctagsTarget = Join-Path $ctagsDir 'ctags.exe'
+  if ((Test-Path -LiteralPath $ctagsTarget) -and (Test-UniversalCtags $ctagsTarget)) {
+    $ctagsExe = $ctagsTarget
+  } else {
+    if ([Environment]::Is64BitOperatingSystem) { $ctagsArch = 'x64' } else { $ctagsArch = 'x86' }
+    $ctagsUrl = "https://github.com/universal-ctags/ctags-win32/releases/download/v$CtagsVersion/ctags-v$CtagsVersion-$ctagsArch.zip"
+    $ctagsTmp = Join-Path $env:TEMP ("ctags-" + [guid]::NewGuid().ToString('N'))
+    Info "安装 Universal Ctags v$CtagsVersion -> $ctagsTarget"
+    try {
+      New-Item -ItemType Directory -Force -Path $ctagsTmp | Out-Null
+      $ctagsZip = Join-Path $ctagsTmp 'ctags.zip'
+      $oldProgress = $ProgressPreference
+      $ProgressPreference = 'SilentlyContinue'
+      try {
+        Invoke-WebRequest -Uri $ctagsUrl -OutFile $ctagsZip -UseBasicParsing
+      } finally {
+        $ProgressPreference = $oldProgress
+      }
+      Expand-Archive -LiteralPath $ctagsZip -DestinationPath $ctagsTmp -Force
+      $ctagsFound = Get-ChildItem -LiteralPath $ctagsTmp -Filter 'ctags.exe' -Recurse | Select-Object -First 1
+      if (-not $ctagsFound) { throw '压缩包里找不到 ctags.exe' }
+      New-Item -ItemType Directory -Force -Path $ctagsDir | Out-Null
+      Copy-Item -LiteralPath $ctagsFound.FullName -Destination $ctagsTarget -Force
+    } catch {
+      Die "安装 Universal Ctags 失败：$($_.Exception.Message)（可手动安装后设置环境变量 CTAGS_BIN 指向 ctags.exe，下载地址：$ctagsUrl）"
+    } finally {
+      Remove-Item -LiteralPath $ctagsTmp -Recurse -Force -ErrorAction SilentlyContinue
+    }
+    $ctagsExe = $ctagsTarget
+  }
+}
+$ctagsDirFinal = Split-Path -Parent $ctagsExe
+$userPath = [Environment]::GetEnvironmentVariable('Path', 'User')
+$userParts = @($userPath -split ';' | Where-Object { $_ })
+if ($userParts -notcontains $ctagsDirFinal) {
+  $newUserPath = (@($ctagsDirFinal) + $userParts) -join ';'
+  [Environment]::SetEnvironmentVariable('Path', $newUserPath, 'User')
+  Info "已将 $ctagsDirFinal 加入用户 PATH（新开的终端生效）"
+}
+if (@($env:Path -split ';') -notcontains $ctagsDirFinal) { $env:Path = "$ctagsDirFinal;$env:Path" }
+Info "Universal Ctags 就绪：$(& $ctagsExe --version | Select-Object -First 1)"
+
 foreach ($tool in @('rg', 'fd', 'lazygit')) {
   if (-not (Get-Command $tool -ErrorAction SilentlyContinue)) {
     Warn "建议安装 $tool（scoop/winget），缺失会影响搜索/文件浏览/Git 面板"
@@ -121,6 +207,24 @@ if ($fresh) {
   Info "clone $RepoUrl"
   git clone --depth 1 $RepoUrl $Target
   if ($LASTEXITCODE -ne 0) { Die 'git clone 失败，检查网络/代理' }
+}
+
+# ---------- 3.1 部署 ctags 配置（~/.ctags.d/cxx.ctags） ----------
+$ctagsCfgSrc = Join-Path $Target 'ctags\cxx.ctags'
+$ctagsCfgDst = Join-Path $HOME '.ctags.d\cxx.ctags'
+if (Test-Path -LiteralPath $ctagsCfgSrc) {
+  New-Item -ItemType Directory -Force -Path (Split-Path -Parent $ctagsCfgDst) | Out-Null
+  $srcText = Get-Content -Raw -LiteralPath $ctagsCfgSrc
+  if (-not (Test-Path -LiteralPath $ctagsCfgDst)) {
+    Copy-Item -LiteralPath $ctagsCfgSrc -Destination $ctagsCfgDst -Force
+    Info "已部署 ctags 配置：$ctagsCfgDst"
+  } elseif ((Get-Content -Raw -LiteralPath $ctagsCfgDst) -ne $srcText) {
+    $bak = "$ctagsCfgDst.bak.$(Get-Date -Format 'yyyyMMdd-HHmmss')"
+    Copy-Item -LiteralPath $ctagsCfgDst -Destination $bak -Force
+    Warn "已备份原有 ctags 配置：$bak"
+    Copy-Item -LiteralPath $ctagsCfgSrc -Destination $ctagsCfgDst -Force
+    Info "已更新 ctags 配置：$ctagsCfgDst"
+  }
 }
 
 # ---------- 4. 按 lazy-lock.json 还原插件 ----------

@@ -25,7 +25,7 @@
 | --- | --- | --- |
 | `<Esc><Esc>` | 终端 | 从终端模式回到普通模式（单击 `<Esc>` 仍传给终端里的程序） |
 | `<C-]>` | 普通 | 跳到光标下符号的定义/声明 |
-| `g]` | 普通 | 列出光标下符号的所有匹配，手动选择 |
+| `g]` | 普通（仅 C/C++） | 列出光标下符号的所有匹配，手动选择 |
 | `<C-t>` | 普通 | 从 tag 跳转返回上一个位置 |
 | `<leader>sy` | 普通 | fzf 搜索整个项目的符号（tags） |
 | `<leader>sY` | 普通 | fzf 搜索当前 buffer 的符号（tags） |
@@ -37,5 +37,6 @@
 - `lua/config/options.lua`：全局选项、终端 shell
 - `lua/config/keymaps.lua`：自定义快捷键
 - `lua/plugins/ctags.lua`：ctags / gutentags
+- `ctags/cxx.ctags`：universal-ctags 配置（安装脚本部署到 `~/.ctags.d/cxx.ctags`）
 - `lua/plugins/disable.lua`：禁用的插件
 - `lazyvim.json`：启用的 LazyVim extras

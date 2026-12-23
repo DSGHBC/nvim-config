@@ -25,6 +25,25 @@ return {
         "cmake-build-*",
         "node_modules",
       }
+
+      -- LazyVim 自带的 mini.ai 默认把 g] 映射成文本对象移动（Move to right around），
+      -- 会盖掉 Vim 原本的 tag 选择。这里只在 C/C++ buffer 里恢复成列出所有 tag 匹配。
+      vim.api.nvim_create_autocmd("FileType", {
+        pattern = { "c", "cpp", "objc", "objcpp", "cuda" },
+        callback = function()
+          vim.keymap.set("n", "g]", function()
+            local word = vim.fn.expand("<cword>")
+            if word == "" then
+              vim.notify("No identifier under cursor", vim.log.levels.INFO)
+              return
+            end
+            local ok, err = pcall(vim.cmd.tselect, { args = { word } })
+            if not ok then
+              vim.notify((tostring(err):gsub("^Vim\\(.-\\):", "")), vim.log.levels.INFO)
+            end
+          end, { buffer = true, desc = "List tag matches" })
+        end,
+      })
     end,
   },
 }
