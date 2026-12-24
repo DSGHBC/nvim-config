@@ -34,15 +34,15 @@
 
 | 插件 | 用途 | 删除影响 | 决策 |
 | --- | --- | --- | --- |
-| mini.ai | 增强 `a` / `i` 文本对象（也占用 `g]`） | 失去增强文本对象和 `g]` 文本对象移动；C/C++ 的 `g]` 仍由 ctags 配置覆盖 | 待确认 |
-| mini.pairs | 自动补全配对括号 | 不会自动补括号 | 待确认 |
-| nvim-surround | 增/删/改包围符号（自定义） | 失去 surround 操作 | 待确认 |
-| flash.nvim | 屏幕内快速跳转（LazyVim 默认 `s`） | 失去 flash 跳转 | 待确认 |
-| ts-comments.nvim | 按语法树给出正确注释符 | 注释退回 Neovim 默认行为 | 待确认 |
-| todo-comments.nvim | TODO/FIXME 高亮与检索 | 无 TODO 高亮和列表 | 待确认 |
-| tabular | 文本对齐，`ga` / `:Tabularize`（自定义） | 失去对齐功能 | 待确认 |
-| pathfinder.nvim | 定位增强，开箱即用（自定义） | 失去 pathfinder | 待确认 |
-| flatten.nvim | 终端内嵌 nvim 复用实例（自定义） | 终端里再开 nvim 回到嵌套行为 | 待确认 |
+| mini.ai | 增强 `a` / `i` 文本对象（也占用 `g]`） | 失去增强文本对象和 `g]` 文本对象移动；C/C++ 的 `g]` 仍由 ctags 配置覆盖 | 保留 |
+| mini.pairs | 自动补全配对括号 | 不会自动补括号 | 保留 |
+| nvim-surround | 增/删/改包围符号（自定义） | 失去 surround 操作 | 保留 |
+| flash.nvim | 屏幕内快速跳转（LazyVim 默认 `s`） | 失去 flash 跳转 | 保留 |
+| ts-comments.nvim | 按语法树给出正确注释符 | 注释退回 Neovim 默认行为 | 保留 |
+| todo-comments.nvim | TODO/FIXME 高亮与检索 | 无 TODO 高亮和列表 | 保留 |
+| tabular | 文本对齐，`ga` / `:Tabularize`（自定义） | 失去对齐功能 | 保留 |
+| pathfinder.nvim | 定位增强，开箱即用（自定义） | 失去 pathfinder | 保留 |
+| flatten.nvim | 终端内嵌 nvim 复用实例（自定义） | 终端里再开 nvim 回到嵌套行为 | 保留 |
 
 ### 文件浏览与搜索
 
