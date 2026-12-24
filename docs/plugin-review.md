@@ -13,22 +13,22 @@
 
 | 插件 | 用途 | 删除影响 | 决策 |
 | --- | --- | --- | --- |
-| lazy.nvim | 插件管理器 | 没有插件管理器（除非完全不用插件） | 待确认 |
+| lazy.nvim | 插件管理器 | 没有插件管理器（除非完全不用插件） | 待确认 | v
 | LazyVim | 配置框架，提供大量默认插件、键位、选项 | 变成纯 lazy.nvim 配置，需要自己补常用键位和选项（目标最终状态，但需最后处理） | 待确认 |
 
 ### 界面 / 外观
 
 | 插件 | 用途 | 删除影响 | 决策 |
 | --- | --- | --- | --- |
-| tokyonight.nvim | 默认配色 | 失去当前配色，可换别的或自选 | 待确认 |
-| catppuccin | 备选配色 | 如果不用就无影响 | 待确认 |
-| lualine.nvim | 底部状态栏 | 没有状态栏 | 待确认 |
-| bufferline.nvim | 顶部 buffer/标签栏 | 没有顶部 buffer 列表 | 待确认 |
-| noice.nvim | 消息框、cmdline、通知 UI | 恢复 Neovim 默认消息/cmdline；同时可能少掉依赖 nui 的一层 | 待确认 |
-| nui.nvim | UI 组件库 | 如果删 noice/neo-tree 后不再需要它 | 待确认 |
-| mini.icons | 文件类型图标库 | 图标消失或退化 | 待确认 |
-| which-key.nvim | 按键序列提示 | 不再提示菜单快捷键 | 待确认 |
-| no-neck-pain.nvim | 居中单栏专注模式，`<leader>z` | 失去 `<leader>z` 功能 | 待确认 |
+| tokyonight.nvim | 默认配色 | 失去当前配色，可换别的或自选 | 保留 |
+| catppuccin | 备选配色 | 如果不用就无影响 | 保留 |
+| lualine.nvim | 底部状态栏 | 没有状态栏 | 保留 |
+| bufferline.nvim | 顶部 buffer/标签栏 | 没有顶部 buffer 列表 | 保留 |
+| noice.nvim | 消息框、cmdline、通知 UI | 恢复 Neovim 默认消息/cmdline；同时可能少掉依赖 nui 的一层 | 保留 |
+| nui.nvim | UI 组件库 | 如果删 noice/neo-tree 后不再需要它 | 保留 |
+| mini.icons | 文件类型图标库 | 图标消失或退化 | 保留 |
+| which-key.nvim | 按键序列提示 | 不再提示菜单快捷键 | 保留 |
+| no-neck-pain.nvim | 居中单栏专注模式，`<leader>z` | 失去 `<leader>z` 功能 | 保留 |
 
 ### 编辑增强
 
