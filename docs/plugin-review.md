@@ -48,10 +48,10 @@
 
 | 插件 | 用途 | 删除影响 | 决策 |
 | --- | --- | --- | --- |
-| snacks.nvim | LazyVim 核心大杂烩：picker/dashboard/终端/通知等 | 可能影响 LazyVim 的默认 picker、启动页、通知等；`<leader>sy` 仍可用 fzf-lua | 待确认 |
-| fzf-lua | 模糊查找，`<leader>sy` / `<leader>sY` 依赖它 | 失去项目的 tags 选择和大部分模糊搜索 | 待确认 |
-| neo-tree.nvim | 侧边文件树 | 失去文件树；依赖 nui.nvim、plenary.nvim | 待确认 |
-| grug-far.nvim | 项目级查找替换 | 失去批量替换 UI | 待确认 |
+| snacks.nvim | LazyVim 核心大杂烩：picker/dashboard/终端/通知等 | 可能影响 LazyVim 的默认 picker、启动页、通知等；`<leader>sy` 仍可用 fzf-lua | 最后处理 |
+| fzf-lua | 模糊查找，`<leader>sy` / `<leader>sY` 依赖它 | 失去项目的 tags 选择和大部分模糊搜索 | 保留 |
+| neo-tree.nvim | 侧边文件树 | 失去文件树；依赖 nui.nvim、plenary.nvim | 保留 |
+| grug-far.nvim | 项目级查找替换 | 失去批量替换 UI | 保留 |
 
 ### Git
 
