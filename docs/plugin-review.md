@@ -57,18 +57,18 @@
 
 | 插件 | 用途 | 删除影响 | 决策 |
 | --- | --- | --- | --- |
-| gitsigns.nvim | hunk 标记、暂存、blame | 失去 git 行内标记和操作 | 待确认 |
+| gitsigns.nvim | hunk 标记、暂存、blame | 失去 git 行内标记和操作 | 保留 |
 
 ### 格式化、语法树与代码索引
 
 | 插件 | 用途 | 删除影响 | 决策 |
 | --- | --- | --- | --- |
 | conform.nvim | 格式化调度 | 失去保存/手动格式化统一入口（仍可用外置命令/其他方式） | 待确认 |
-| nvim-treesitter | 语法高亮与缩进 | 失去 treesitter 高亮/缩进，退回正则高亮 | 待确认 |
-| nvim-treesitter-textobjects | 函数/类/参数等代码对象 | 失去 treesitter 文本对象 | 待确认 |
-| nvim-ts-autotag | HTML/JSX 标签自动闭合 | HTML/JSX 不再自动补闭合标签 | 待确认 |
-| cmake-tools.nvim | CMake 配置/构建/运行（extra `lang.cmake`） | 失去 CMake 集成（neocmake LSP 本来就禁用） | 待确认 |
-| vim-gutentags | 自动生成/更新 `.ctags`（自定义） | 失去自动索引，`<leader>sy` / `<leader>sY` 依赖它生成 tags | 待确认 |
+| nvim-treesitter | 语法高亮与缩进 | 失去 treesitter 高亮/缩进，退回正则高亮 | 保留 |
+| nvim-treesitter-textobjects | 函数/类/参数等代码对象 | 失去 treesitter 文本对象 | 保留 |
+| nvim-ts-autotag | HTML/JSX 标签自动闭合 | HTML/JSX 不再自动补闭合标签 | 删除 |
+| cmake-tools.nvim | CMake 配置/构建/运行（extra `lang.cmake`） | 失去 CMake 集成（neocmake LSP 本来就禁用） | 保留 |
+| vim-gutentags | 自动生成/更新 `.ctags`（自定义） | 失去自动索引，`<leader>sy` / `<leader>sY` 依赖它生成 tags | 保留 |
 
 ### 语言支持
 
