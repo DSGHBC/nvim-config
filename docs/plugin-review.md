@@ -63,7 +63,7 @@
 
 | 插件 | 用途 | 删除影响 | 决策 |
 | --- | --- | --- | --- |
-| conform.nvim | 格式化调度 | 失去保存/手动格式化统一入口（仍可用外置命令/其他方式） | 待确认 |
+| conform.nvim | 格式化调度 | 失去保存/手动格式化统一入口（仍可用外置命令/其他方式） | 删除 |
 | nvim-treesitter | 语法高亮与缩进 | 失去 treesitter 高亮/缩进，退回正则高亮 | 保留 |
 | nvim-treesitter-textobjects | 函数/类/参数等代码对象 | 失去 treesitter 文本对象 | 保留 |
 | nvim-ts-autotag | HTML/JSX 标签自动闭合 | HTML/JSX 不再自动补闭合标签 | 删除 |
