@@ -31,7 +31,7 @@ LSP 相关插件在 `lua/plugins/disable.lua` 里禁用：
 ## 注意事项
 
 1. 现在没有 LSP 补全、诊断、代码动作，也没有 `gd` 的语义跳转。
-   跨文件跳转用 `<C-]>` / `g]` / `<leader>sy`。
+   跨文件跳转用 `<C-]>` / `<leader>sy`，C/C++ buffer 里还可以用 `g]` 列出所有匹配。
 
 2. `lang.cmake` 里的 `neocmake` 也依赖 LSP；因为 LSP 被禁用，它不会生效。
    CMake 文件仍有 treesitter 高亮和 `cmake-tools.nvim`（打开

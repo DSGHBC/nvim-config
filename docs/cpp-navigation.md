@@ -63,6 +63,8 @@
 内容：
 
 ```text
+# universal-ctags 选项（由 install.sh / install.ps1 部署到 ~/.ctags.d/cxx.ctags）
+# 见 docs/cpp-navigation.md
 --c++-kinds=+p
 --c-kinds=+p
 --fields=+iaS
@@ -70,6 +72,8 @@
 ```
 
 `+p` 让头文件里的函数原型也进索引，这是能跳到 `.hpp` 的关键。
+注意：ctags 配置文件里的注释必须用 `#`，不能用 Lua 的 `--`，否则 ctags 会把注释当成
+未知选项，报 `Unknown option`，导致 `gutentags` / `<leader>sY` 失败。
 安装脚本会把它部署到 `~/.ctags.d/cxx.ctags`；已有内容不同会先备份成 `.bak.时间戳`。
 
 ## 注意事项
@@ -86,11 +90,16 @@
    - 交互运行时提示输入已安装的 ctags 路径（留空则自动下载安装）；
    - Windows 下载到 `%LOCALAPPDATA%\Programs\ctags`，Linux/macOS 尝试用包管理器安装。
    版本可用 `CTAGS_VERSION` 覆盖（Windows 默认 `6.1.0`）。
+   Windows 上脚本只改用户 PATH 注册表，已经打开的终端（Windows Terminal、
+   VS Code 集成终端等）不会自动刷新环境变量；装完要完全关闭终端程序再重开，
+   必要时注销/重启，然后在 nvim 里确认 `:echo executable('ctags')` 返回 `1`。
    如果不通过脚本部署，手动把 `ctags/cxx.ctags` 复制到 `~/.ctags.d/cxx.ctags`，
    否则只能跳到 `.cpp` 定义，跳不到 `.hpp` 声明。
 
 3. 第一次打开一个项目会花一点时间建索引；大项目更明显。
    索引文件是项目根目录的 `.ctags`。
+   Windows 上如果在索引还没跑完时退出 nvim，gutentags 会删掉正在生成的 `.ctags`；
+   等它完成再退出，或执行 `:GutentagsUpdate!` 等结束后再退出。
 
 4. ctags 是文本索引，不是编译器。宏、模板、条件编译特别复杂时可能不准；
    需要更精确的语义跳转时再考虑 clangd/LSP。
@@ -98,4 +107,11 @@
 5. `<leader>sy` / `<leader>sY` 按了没反应，或 `<C-]>` 提示找不到 tag 时：
    - 在 nvim 里执行 `:echo executable('ctags')`，必须是 `1`，否则 gutentags 会被禁用、
      也不会生成 `.ctags`，按 `<leader>sy` 只会闪过一行“Tags file does not exist”；
-   - 确认项目根目录有 `.ctags`，也可以执行 `:GutentagsUpdate!` 手动生成。
+   - 确认项目根目录有 `.ctags`，也可以执行 `:GutentagsUpdate!` 手动生成；
+   - 用 `:lua print(LazyVim.root())` 看项目根是否正确（不是 `:echo LazyVim.root()`，
+     那是 Vimscript 语法会报 `Undefined variable`）；
+   - 用 `:lua print(vim.inspect(vim.fn.tagfiles()))` 看当前 buffer 能识别到哪些 tags 文件。
+     fzf-lua 找不到 tags 时会回退提示 `tags`，所以报 `Tags file ('...\tags') does not exist`
+     本质还是 `.ctags` 没找到。
+
+6. `.ctags` 是生成文件，建议加进各个项目的 `.gitignore`，不要提交。

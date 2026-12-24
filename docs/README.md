@@ -34,7 +34,7 @@
 
 ## 相关文件
 
-- `lua/config/options.lua`：全局选项、终端 shell
+- `lua/config/options.lua`：全局选项、终端 shell、项目根目录识别（`vim.g.root_spec`）
 - `lua/config/keymaps.lua`：自定义快捷键
 - `lua/plugins/ctags.lua`：ctags / gutentags
 - `ctags/cxx.ctags`：universal-ctags 配置（安装脚本部署到 `~/.ctags.d/cxx.ctags`）
