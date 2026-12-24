@@ -18,3 +18,6 @@ lua/config/local.lua
 *.swp
 *.swo
 .DS_Store
+
+# ctags 生成的索引文件
+.ctags
