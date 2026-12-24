@@ -33,3 +33,12 @@ vim.opt.complete:append("t")
 --     vim.bo.omnifunc = "ccomplete#Complete"
 --   end,
 -- })
+
+-- 项目根目录识别：和 ctags.lua 的 gutentags 根标记保持一致
+-- LazyVim 默认只有 { ".git", "lua" }，解压出来的发布包（没有 .git）会回退到当前子目录，
+-- 导致 <leader>sy 传错 cwd，fzf 里的 tag 相对路径全部打不开
+vim.g.root_spec = {
+  "lsp",
+  { ".git", "lua", "CMakeLists.txt", "Makefile", "compile_commands.json", "configure.ac" },
+  "cwd",
+}

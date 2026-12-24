@@ -52,6 +52,12 @@
 
 新增了 `<leader>sy` 和 `<leader>sY` 两个 fzf tags 快捷键。
 
+### `lua/config/options.lua`
+
+`vim.g.root_spec` 的根标记和 `ctags.lua` 的 gutentags 根目录保持一致。
+否则没有 `.git` 的发布包（如解压的 nlohmann-json）会被识别成子目录，
+`<leader>sy` 传给 fzf-lua 的 cwd 不对，tag 的相对路径就打不开了。
+
 ### `ctags/cxx.ctags`（仓库里）
 
 内容：
