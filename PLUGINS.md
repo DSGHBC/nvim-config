@@ -1,6 +1,6 @@
 # Neovim 插件清单
 
-> 生成时间：2026-12-24 15:48
+> 生成时间：2026-12-24 18:25
 > 环境：Neovim v0.12.5 (nvim 0.12.5, LuaJIT) · LazyVim + lazy.nvim
 > 数据来源：`lazy-lock.json`、磁盘目录 `~/.local/share/nvim/lazy/`（Windows 为 `%LOCALAPPDATA%\nvim-data\lazy\`）、`lua/config/lazy.lua`、`lua/plugins/*.lua`、`lazyvim.json`
 
@@ -11,17 +11,17 @@
 | 插件管理器 | lazy.nvim（bootstrap 于 `lua/config/lazy.lua`） |
 | 配置框架 | LazyVim（`{ "LazyVim/LazyVim", import = "lazyvim.plugins" }`） |
 | 自定义插件 spec 目录 | `lua/plugins/` |
-| 实际生效插件总数 | **34**（含 lazy.nvim 与 LazyVim 自身） |
-| ├ LazyVim 核心自带 | 24 |
+| 实际生效插件总数 | **33**（含 lazy.nvim 与 LazyVim 自身） |
+| ├ LazyVim 核心自带 | 23 |
 | ├ LazyVim extras 引入 | 3 |
 | └ 自己新增（`lua/plugins/`） | 7 |
-| 显式禁用 | 8（磁盘目录已清理，`lazy-lock.json` 中仍有条目） |
-| `lazy-lock.json` 条目数 | 42（34 生效 + 8 已禁用残留） |
+| 显式禁用 | 9（多数磁盘目录已清理，`lazy-lock.json` 中仍有条目） |
+| `lazy-lock.json` 条目数 | 42（33 生效 + 9 已禁用残留） |
 | 已启用的 extras | `lazyvim.plugins.extras.editor.fzf`、`lazyvim.plugins.extras.editor.neo-tree`、`lazyvim.plugins.extras.lang.cmake` |
 | 插件安装目录 | `~/.local/share/nvim/lazy/`（Windows：`%LOCALAPPDATA%\nvim-data\lazy\`） |
 | 版本锁定 | `lazy-lock.json` |
 
-## 二、当前生效的插件（34 个）
+## 二、当前生效的插件（33 个）
 
 ### 1. 框架与核心（2）
 
@@ -42,13 +42,13 @@
 | nui.nvim | MunifTanjim/nui.nvim | 核心（依赖） | UI 组件库，被 noice / neo-tree 依赖 |
 | mini.icons | nvim-mini/mini.icons | 核心 | 文件类型图标库 |
 | which-key.nvim | folke/which-key.nvim | 核心 | 按键序列提示 |
-| no-neck-pain.nvim | shortcuts/no-neck-pain.nvim | **自定义** | 居中单栏专注模式，`<leader>z` 切换（`lua/plugins/no-neck-pain.lua`） |
+| no-neck-pain.nvim | shortcuts/no-neck-pain.nvim | **自定义** | 居中单栏专注模式，`<leader>z` 切换；**待深入使用**（之前不记得用途，已调宽度自适应）（`lua/plugins/no-neck-pain.lua`） |
 
 ### 3. 编辑增强（9）
 
 | 插件 | 仓库 | 来源 | 作用 / 备注 |
 | --- | --- | --- | --- |
-| mini.ai | nvim-mini/mini.ai | 核心 | 增强 `a` / `i` 文本对象（默认占用 `g]`，C/C++ 里被 ctags 配置覆盖回 tag 选择） |
+| mini.ai | nvim-mini/mini.ai | 核心 | 增强 `a` / `i` 文本对象（默认占用 `g]`，C/C++ 里被 ctags 配置覆盖回 tag 选择）；**待深入使用**（增强对象还没充分利用） |
 | mini.pairs | nvim-mini/mini.pairs | 核心 | 自动补全配对括号 |
 | nvim-surround | kylechui/nvim-surround | **自定义** | 增 / 删 / 改包围符号（`lua/plugins/surround.lua`） |
 | flash.nvim | folke/flash.nvim | 核心 | 屏幕内快速跳转 |
@@ -73,14 +73,13 @@
 | --- | --- | --- | --- |
 | gitsigns.nvim | lewis6991/gitsigns.nvim | 核心 | hunk 标记、暂存、blame |
 
-### 6. 格式化、语法树与代码索引（6）
+### 6. 格式化、语法树与代码索引（5）
 
 | 插件 | 仓库 | 来源 | 作用 / 备注 |
 | --- | --- | --- | --- |
-| conform.nvim | stevearc/conform.nvim | 核心 | 格式化调度（配合外部工具 / LSP） |
+| conform.nvim | stevearc/conform.nvim | 核心 | 格式化调度（配合外部工具 / LSP）；**待深入使用**（当前没配外部 formatter，只靠 `==` 缩进） |
 | nvim-treesitter | nvim-treesitter/nvim-treesitter | 核心 | 语法高亮与缩进（parser 编译在 `nvim-data/site/parser/`） |
 | nvim-treesitter-textobjects | nvim-treesitter/nvim-treesitter-textobjects | 核心 | 函数 / 类 / 参数等代码对象 |
-| nvim-ts-autotag | windwp/nvim-ts-autotag | 核心 | HTML / JSX 标签自动闭合 |
 | cmake-tools.nvim | Civitasv/cmake-tools.nvim | **extra** `lang.cmake` | CMake 配置 / 构建 / 运行（打开 `CMakeLists.txt` 时加载） |
 | vim-gutentags | ludovicchabant/vim-gutentags | **自定义** | 打开/保存文件时自动更新项目 `.ctags` 索引，配合 universal-ctags（`lua/plugins/ctags.lua`） |
 
@@ -97,11 +96,11 @@
 | persistence.nvim | folke/persistence.nvim | 核心 | 会话自动保存 / 恢复 |
 | plenary.nvim | nvim-lua/plenary.nvim | 核心（依赖） | Lua 工具库 |
 
-> 计数核对：2 + 9 + 9 + 4 + 1 + 6 + 1 + 2 = **34**，与 `lazy.core.config.plugins` 和插件目录数一致。
+> 计数核对：2 + 9 + 9 + 4 + 1 + 5 + 1 + 2 = **33**，与 `lazy.core.config.plugins` 和插件目录数一致。
 
-## 三、显式禁用的插件（8）
+## 三、显式禁用的插件（9）
 
-来源：`lua/plugins/disable.lua`（`enabled = false`）。lazy.nvim 清理后磁盘目录已删除，但 `lazy-lock.json` 中仍保留旧条目。
+来源：`lua/plugins/disable.lua`（`enabled = false`）。多数磁盘目录已删除，但 `lazy-lock.json` 中仍保留旧条目。
 
 | 插件 | 仓库 | 原属 | 备注 |
 | --- | --- | --- | --- |
@@ -113,18 +112,29 @@
 | blink.cmp | saghen/blink.cmp | 核心 | 补全引擎 |
 | lazydev.nvim | folke/lazydev.nvim | 核心 | Neovim / Lua 开发体验增强 |
 | friendly-snippets | rafamadriz/friendly-snippets | 核心 | 通用代码片段集合 |
+| nvim-ts-autotag | windwp/nvim-ts-autotag | 核心 | HTML / JSX 标签自动闭合，确认不使用；磁盘目录可能仍在，可 `:Lazy clean` 清理 |
 
-## 四、观察到的疑点（仅记录，未做任何修改）
+## 四、待深入使用的插件（尚未充分利用）
+
+这些插件目前保留，但还没有真正用起来，后续逐步熟悉：
+
+| 插件 | 当前状态 | 可以研究的方向 |
+| --- | --- | --- |
+| mini.ai | 基本只用默认的 `va(` / `viw` 这类基础对象 | LazyVim 配好的 `af` 函数、`ac` 类、`ao` 代码块、`ad` 数字、`ag` 整个 buffer、`u` / `U` 函数调用等增强对象 |
+| no-neck-pain.nvim | 之前忘了为什么装，刚修好窄终端无效果的问题 | 用 `<leader>z` 切换居中专注模式，结合宽屏/超宽屏使用；另有 `:NoNeckPainResize`、`:NoNeckPainToggleLeftSide` 等命令 |
+| conform.nvim | 当前没有配置外部 formatter，只用内置 `==` 缩进 | 以后装 `clang-format` / `stylua` / `shfmt` 等工具后，用 `<leader>cf` 做完整格式化 |
+
+## 五、观察到的疑点（仅记录，未做任何修改）
 
 1. `lua/plugins/example.lua` 第 3 行是 `if true then return {} end`，整个文件不产生任何插件（LazyVim starter 模板残留，可安全删除）。
 2. `lua/plugins/lua-lsp.lua` 配置的是 `nvim-lspconfig` 的 `lua_ls`（含 LÖVE / LuaJIT 设置），但 `nvim-lspconfig` 已被禁用，因此这份配置当前不生效。
 3. `lazyvim.json` 启用了 `lang.cmake`，其中 `neocmake` 依赖 LSP；因为 `nvim-lspconfig` 被禁用，它不会生效，但 `cmake-tools.nvim` 仍可用。
-4. `lazy-lock.json` 与磁盘目录不一致：lock 中多出第三节那 8 个禁用条目。若要一致可执行 `:Lazy clean`（删除多余锁定条目）或 `:Lazy sync`。
+4. `lazy-lock.json` 与磁盘目录不一致：lock 中多出第三节那 9 个禁用条目。若要一致可执行 `:Lazy clean`（删除多余锁定条目）或 `:Lazy sync`。
 5. `lua/config/lazy.lua` 中 `checker.enabled = true`，会周期性检查插件更新（`notify = false`，不弹通知）。
 6. `lua/plugins/ctags.lua` 依赖 `PATH` 里的 universal-ctags 和 `~/.ctags.d/cxx.ctags`（安装脚本部署 `ctags/cxx.ctags`）。Windows 上改过 PATH 后要完全重开终端，确保 `:echo executable('ctags')` 返回 `1`。详见 `docs/cpp-navigation.md`。
 7. `lua/config/options.lua` 里自定义了 `vim.g.root_spec`，根标记与 gutentags 保持一致，保证没有 `.git` 的项目（如解压的发布包）也能识别到正确项目根。
 
-## 五、以后如何刷新这份清单
+## 六、以后如何刷新这份清单
 
 ```bash
 # 实际安装了哪些插件（最权威）

@@ -18,6 +18,7 @@
 | [cpp-navigation.md](cpp-navigation.md) | C/C++ 代码跳转 | 不用 LSP，用 ctags 跳函数声明/定义 |
 | [terminal.md](terminal.md) | 终端 | `:terminal` 使用 PowerShell，以及退出终端模式的按键 |
 | [lsp.md](lsp.md) | LSP | 为什么关闭 LSP，关掉了哪些插件 |
+| [plugin-review.md](plugin-review.md) | 插件取舍 | 逐个确认每个插件保留/删除的记录 |
 
 ## 本次新增快捷键速查
 

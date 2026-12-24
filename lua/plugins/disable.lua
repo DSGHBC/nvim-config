@@ -10,4 +10,6 @@ return {
   { "saghen/blink.cmp", enabled = false },
   { "folke/lazydev.nvim", enabled = false },
   { "rafamadriz/friendly-snippets", enabled = false },
+  -- 不使用前端，关闭 HTML/JSX 标签自动闭合
+  { "windwp/nvim-ts-autotag", enabled = false },
 }
